@@ -3,14 +3,14 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from base import BaseDocument, BaseNerelExample, TextTag
-from impl.nerel.constant_model import ConstantModel
-from impl.nerel.dataset_storage import DatasetStorage
-from impl.nerel.macro_metric import MacroMetric
-from impl.nerel.metric_evaluator import MetricEvaluator
-from impl.nerel.nerel_dataset import NerelDataset
-from impl.nerel.nerel_dataset_bundle import NerelDatasetBundle
-from impl.nerel.nerel_tag_fabric import NerelTagFabric
-from impl.nerel.random_model import RandomModel
+from impl.nerel.dataset.dataset_storage import DatasetStorage
+from impl.nerel.dataset.nerel_dataset import NerelDataset
+from impl.nerel.dataset.nerel_dataset_bundle import NerelDatasetBundle
+from impl.nerel.dataset.nerel_tag_fabric import NerelTagFabric
+from impl.nerel.metrics.macro_metric import MacroMetric
+from impl.nerel.metrics.metric_evaluator import MetricEvaluator
+from impl.nerel.models.constant_model import ConstantModel
+from impl.nerel.models.random_model import RandomModel
 
 
 class NerelImplementationTest(TestCase):

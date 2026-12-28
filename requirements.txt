@@ -17,3 +17,4 @@ pyright
 ruff
 mcp-server-analyzer
 uv
+polars

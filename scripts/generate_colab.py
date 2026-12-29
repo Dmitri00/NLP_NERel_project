@@ -1,4 +1,4 @@
-"""Generate the Colab edition of the NEREL notebook."""
+"""Generate the NEREL Colab notebook and its navigation page."""
 
 import json
 import subprocess
@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 def main() -> None:
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parent.parent
     original = root / "NEREL_MultiTask_Notebook.ipynb"
     output = root / "NEREL_MultiTask_Colab.ipynb"
     notebook = json.loads(original.read_text(encoding="utf-8"))
@@ -87,6 +87,20 @@ sys.path.insert(0, str(checkout))
     notebook["metadata"]["language_info"].pop("version", None)
     output.write_text(
         json.dumps(notebook, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
+
+    published_notebook = (
+        "https://colab.research.google.com/github/"
+        f"Dmitri00/NLP_NERel_project/blob/main/{output.name}"
+    )
+    (root / "notebooks_navigation.md").write_text(
+        "# Ноутбуки\n\n"
+        "## NEREL MultiTask\n\n"
+        "[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)]"
+        f"({published_notebook})\n\n"
+        "После открытия выполните первую кодовую ячейку, чтобы загрузить модули "
+        "проекта и установить зависимости.\n",
+        encoding="utf-8",
     )
 
 
